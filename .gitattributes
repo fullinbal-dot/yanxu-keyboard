@@ -1,0 +1,3 @@
+# Keep third-party legal snapshots byte-for-byte, including upstream line endings.
+licenses/*.txt -text -whitespace
+ThirdPartyNotices/KeyVox-LICENSE.md -text -whitespace

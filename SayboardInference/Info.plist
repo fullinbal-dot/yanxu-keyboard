@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDisplayName</key>
+	<string>Logos Local Inference</string>
+	<key>CFBundleShortVersionString</key>
+	<string>0.1.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>NSExtension</key>
+	<dict>
+		<key>NSExtensionPointIdentifier</key>
+		<string>com.apple.AudioUnit-UI</string>
+		<key>NSExtensionPrincipalClass</key>
+		<string>$(PRODUCT_MODULE_NAME).InferenceAudioUnitFactory</string>
+		<key>NSExtensionAttributes</key>
+		<dict>
+			<key>AudioComponents</key>
+			<array>
+				<dict>
+					<key>name</key>
+					<string>Logos: Local Inference</string>
+					<key>description</key>
+					<string>On-device dictation inference</string>
+					<key>manufacturer</key>
+					<string>YnXu</string>
+					<key>type</key>
+					<string>aufx</string>
+					<key>subtype</key>
+					<string>lgas</string>
+					<key>version</key>
+					<integer>1</integer>
+					<key>sandboxSafe</key>
+					<true/>
+					<key>tags</key>
+					<array>
+						<string>Effects</string>
+					</array>
+					<key>factoryFunction</key>
+					<string>$(PRODUCT_MODULE_NAME).InferenceAudioUnitFactory</string>
+				</dict>
+			</array>
+		</dict>
+	</dict>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>XPC!</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>LogosBundleIDBase</key>
+	<string>$(LOGOS_BUNDLE_ID_BASE)</string>
+	<key>LogosAppGroup</key>
+	<string>$(LOGOS_APP_GROUP)</string>
+	<key>LogosURLScheme</key>
+	<string>$(LOGOS_URL_SCHEME)</string>
+</dict>
+</plist>

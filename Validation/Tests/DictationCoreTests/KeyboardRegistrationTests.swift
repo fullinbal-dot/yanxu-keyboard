@@ -1,0 +1,1 @@
+../../../SayboardTests/KeyboardRegistrationTests.swift

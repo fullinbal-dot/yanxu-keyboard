@@ -1,0 +1,102 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; connect-src 'none'; media-src blob:">
+<script>
+// Local capture approach adapted from KeyVox (MIT), Copyright (c) 2026 Dominic Esposito.
+// See ThirdPartyNotices/KeyVox-LICENSE.md; source revision 44da3705fc3fc44b0c0213d4a819df77963e3757.
+const post = message => window.webkit.messageHandlers.capture.postMessage(message);
+let requestedID = null;
+let active = null;
+
+function encode(bytes) {
+  let text = '';
+  for (let i = 0; i < bytes.length; i += 8192) {
+    text += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
+  }
+  return btoa(text);
+}
+
+function dispose(capture) {
+  if (!capture) return Promise.resolve();
+  if (capture.processor) {
+    capture.processor.onaudioprocess = null;
+    capture.processor.disconnect();
+  }
+  if (capture.source) capture.source.disconnect();
+  if (capture.stream) capture.stream.getTracks().forEach(track => {
+    track.onended = null;
+    track.onmute = null;
+    track.stop();
+  });
+  if (capture.context) {
+    capture.context.onstatechange = null;
+    return capture.context.close().catch(() => {});
+  }
+  return Promise.resolve();
+}
+
+function release() {
+  const previous = active;
+  active = null;
+  return dispose(previous);
+}
+
+async function startCapture(id) {
+  requestedID = id;
+  await release();
+  if (requestedID !== id) return;
+  const capture = { id, stream: null, context: null, source: null, processor: null };
+  try {
+    // Nothing above this call opens the microphone; prepare only loads this page.
+    capture.stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1 } });
+    // A release while permission/start was pending must stop these late tracks immediately.
+    if (requestedID !== id) { await dispose(capture); return; }
+    active = capture;
+    capture.context = new AudioContext();
+    await capture.context.resume();
+    if (requestedID !== id || active !== capture) { await dispose(capture); return; }
+    capture.source = capture.context.createMediaStreamSource(capture.stream);
+    capture.processor = capture.context.createScriptProcessor(2048, 1, 1);
+    capture.processor.onaudioprocess = event => {
+      if (requestedID !== id || active !== capture) return;
+      const samples = event.inputBuffer.getChannelData(0);
+      post({ type: 'audio', id, sampleRate: capture.context.sampleRate,
+        samples: encode(new Uint8Array(samples.buffer, samples.byteOffset, samples.byteLength)) });
+    };
+    const interrupted = async () => {
+      if (active !== capture) return;
+      requestedID = null;
+      await release();
+      post({ type: 'interrupted', id });
+    };
+    capture.stream.getTracks().forEach(track => { track.onended = interrupted; track.onmute = interrupted; });
+    capture.context.onstatechange = () => {
+      if (capture.context.state === 'interrupted') interrupted();
+    };
+    capture.source.connect(capture.processor);
+    // The processor outputs silence: its output buffer is never populated.
+    capture.processor.connect(capture.context.destination);
+    post({ type: 'started', id });
+  } catch (error) {
+    if (active === capture) active = null;
+    await dispose(capture);
+    if (requestedID === id) {
+      requestedID = null;
+      post({ type: 'failed', id });
+    }
+  }
+}
+
+async function stopCapture(id) {
+  if (requestedID === id) requestedID = null;
+  if (!active || active.id === id) await release();
+  post({ type: 'stopped', id });
+}
+
+function cancelCapture() {
+  requestedID = null;
+  return release();
+}
+window.addEventListener('pagehide', cancelCapture);
+post({ type: 'ready' });
+</script>

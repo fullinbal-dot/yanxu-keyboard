@@ -1,0 +1,89 @@
+{
+  "FunASR-MODEL_LICENSE-v1.1.txt": {
+    "source": "https://raw.githubusercontent.com/modelscope/FunASR/58830eca4012644aac0c3218c3ccc7d98f003fda/MODEL_LICENSE",
+    "sha256": "7dba975a2069691db4992b0592d70828b330d2f8a30a71450f4e152a554e84f8",
+    "retrieved": "2026-11-26",
+    "bytes": 5306
+  },
+  "llama.cpp-LICENSE.txt": {
+    "source": "https://raw.githubusercontent.com/ggml-org/llama.cpp/b10333/LICENSE",
+    "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d",
+    "retrieved": "2026-11-26",
+    "bytes": 1078
+  },
+  "Qwen3.5-0.8B-LICENSE.txt": {
+    "source": "https://huggingface.co/Qwen/Qwen3.5-0.8B/resolve/main/LICENSE",
+    "sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+    "retrieved": "2026-11-26",
+    "bytes": 11544
+  },
+  "Moonshine-LICENSE.txt": {
+    "source": "https://raw.githubusercontent.com/moonshine-ai/moonshine/main/LICENSE",
+    "sha256": "fa7d1174dd8af6a7cd280be20b80d10095ed4c19b5b20b61a7715c3ad790dc5f",
+    "retrieved": "2026-11-26",
+    "bytes": 14180
+  },
+  "Argmax-LICENSE.txt": {
+    "source": "https://github.com/argmaxinc/argmax-oss-swift/blob/1e2a163736dfa5a198e637ae44c114e1c6d5cc2d/LICENSE",
+    "sha256": "b8673adf319f1d6905c5c38cf69513f8857930fb3445566fa9839c6948bb85c4",
+    "retrieved": "2026-11-26",
+    "bytes": 1069,
+    "version": "1.1.0"
+  },
+  "Argmax-NOTICES.txt": {
+    "source": "https://github.com/argmaxinc/argmax-oss-swift/blob/1e2a163736dfa5a198e637ae44c114e1c6d5cc2d/NOTICES",
+    "sha256": "8af554e910833382a04c73b2d9eaef669e031335c867de14b5cf631bd2239913",
+    "retrieved": "2026-11-26",
+    "bytes": 11646,
+    "version": "1.1.0"
+  },
+  "DSWaveformImage-LICENSE.txt": {
+    "source": "https://github.com/dmrschmidt/DSWaveformImage/blob/a7a96cf4478c6fa084e76c175bcf7f4c9a38f80a/LICENSE",
+    "sha256": "7ac4d1b28821d04137546f716723c1538098f91f90054df3d1094fb1ae1a2978",
+    "retrieved": "2026-11-26",
+    "bytes": 1081,
+    "version": "14.3.0"
+  },
+  "FluidAudio-LICENSE.txt": {
+    "source": "https://github.com/FluidInference/FluidAudio/blob/19600a485baa4998812e4654b70d2bab8f2c9949/LICENSE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "retrieved": "2026-11-26",
+    "bytes": 11357,
+    "version": "0.15.5"
+  },
+  "FluidAudio-fastcluster-LICENSE.txt": {
+    "source": "https://github.com/FluidInference/FluidAudio/blob/19600a485baa4998812e4654b70d2bab8f2c9949/ThirdPartyLicenses/fastcluster-LICENSE.md",
+    "sha256": "67594dbe4a7477719c8160373e7767c2c319ef966a6042f76846a18af02cde0a",
+    "retrieved": "2026-11-26",
+    "bytes": 1431,
+    "version": "0.15.5"
+  },
+  "FluidAudio-vbx-LICENSE.txt": {
+    "source": "https://github.com/FluidInference/FluidAudio/blob/19600a485baa4998812e4654b70d2bab8f2c9949/ThirdPartyLicenses/vbx-LICENSE.md",
+    "sha256": "08e57fdb5187c816e937916f1e176aadb400ca76f4b3b493d69730ec8f10dd80",
+    "retrieved": "2026-11-26",
+    "bytes": 10541,
+    "version": "0.15.5"
+  },
+  "ZIPFoundation-LICENSE.txt": {
+    "source": "https://github.com/weichsel/ZIPFoundation/blob/22787ffb59de99e5dc1fbfe80b19c97a904ad48d/LICENSE",
+    "sha256": "93a5b6f4c4fcfbca71aaf17f5758d249cf205d5d1c237becc37f14e43af09f6b",
+    "retrieved": "2026-11-26",
+    "bytes": 1105,
+    "version": "0.9.20"
+  },
+  "swift-argument-parser-LICENSE.txt": {
+    "source": "https://github.com/apple/swift-argument-parser/blob/6a52f3251125d74daf04fcbd5e6f08a75d074382/LICENSE.txt",
+    "sha256": "770af8291f708538d8ff885a0bbc4e045cd700531741c4f99528d435c14d7f55",
+    "retrieved": "2026-11-26",
+    "bytes": 11751,
+    "version": "1.8.2"
+  },
+  "KeyVox-MIT.txt": {
+    "source": "https://github.com/macmixing/keyvox/blob/44da3705fc3fc44b0c0213d4a819df77963e3757/LICENSE",
+    "sha256": "72683e49e6489e813f3db8f8aba435dff1e42f45f02cc997334323f822096268",
+    "retrieved": "2026-11-26",
+    "bytes": 1060,
+    "scope": "MIT source-code section only; no license to excluded branding or adapters"
+  }
+}

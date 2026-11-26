@@ -1,0 +1,5 @@
+// Copy with scripts/configure.sh; keep your Local.xcconfig out of Git.
+LOGOS_BUNDLE_ID_BASE = com.example.logos
+LOGOS_APP_GROUP = group.com.example.logos.shared
+LOGOS_URL_SCHEME = com.example.logos
+DEVELOPMENT_TEAM =

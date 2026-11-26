@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Developer-only model preparation; the app performs no model downloads. Weights are not included in this repository.",
+  "defaultModels": [
+    "sensevoice-small-fp32",
+    "qwen35-0.8b-q4km"
+  ],
+  "models": [
+    {
+      "id": "sensevoice-small-fp32",
+      "role": "speech",
+      "default": true,
+      "stagingPath": "Models/sensevoice-small-fp32",
+      "source": "https://huggingface.co/FluidInference/sensevoice-small-coreml",
+      "revision": "74bdbe74b2258f25b5400db72f6cbfbef7c74ded",
+      "licenseDocumentation": "docs/model-licenses.md",
+      "files": [
+        {
+          "path": "SenseVoicePreprocessor.mlmodelc/analytics/coremldata.bin",
+          "bytes": 243,
+          "sha256": "5bdb0b132e48c7e852ec18eeba7e217b6cb7153e6a939ce76b5ed17242e956dd",
+          "url": "https://huggingface.co/FluidInference/sensevoice-small-coreml/resolve/74bdbe74b2258f25b5400db72f6cbfbef7c74ded/SenseVoicePreprocessor.mlmodelc/analytics/coremldata.bin"
+        },
+        {
+          "path": "SenseVoicePreprocessor.mlmodelc/coremldata.bin",
+          "bytes": 330,
+          "sha256": "e64cc73b2a9b01bad799a23874bc20dba3cf3342c23e3f60012c3e884f682944",
+          "url": "https://huggingface.co/FluidInference/sensevoice-small-coreml/resolve/74bdbe74b2258f25b5400db72f6cbfbef7c74ded/SenseVoicePreprocessor.mlmodelc/coremldata.bin"
+        },
+        {
+          "path": "SenseVoicePreprocessor.mlmodelc/model.mil",
+          "bytes": 15008,
+          "sha256": "1b9b18be0a35b11165269b1ca071a30af736deb314d8bd82d9540c769137a70e",
+          "url": "https://huggingface.co/FluidInference/sensevoice-small-coreml/resolve/74bdbe74b2258f25b5400db72f6cbfbef7c74ded/SenseVoicePreprocessor.mlmodelc/model.mil"
+        },
+        {
+          "path": "SenseVoicePreprocessor.mlmodelc/weights/weight.bin",
+          "bytes": 3037504,
+          "sha256": "69c630a115da5e4db36ec41662f0b776c0ef33ec6776d86f8cdaaba022518396",
+          "url": "https://huggingface.co/FluidInference/sensevoice-small-coreml/resolve/74bdbe74b2258f25b5400db72f6cbfbef7c74ded/SenseVoicePreprocessor.mlmodelc/weights/weight.bin"
+        },
+        {
+          "path": "SenseVoiceSmall_fp32.mlmodelc/analytics/coremldata.bin",
+          "bytes": 243,
+          "sha256": "09bdfe5eee1fd3cc70fc39e1e144ede5118e138c3c2dd52a2822d0d72fbb91f8",
+          "url": "https://huggingface.co/FluidInference/sensevoice-small-coreml/resolve/74bdbe74b2258f25b5400db72f6cbfbef7c74ded/SenseVoiceSmall_fp32.mlmodelc/analytics/coremldata.bin"
+        },
+        {
+          "path": "SenseVoiceSmall_fp32.mlmodelc/coremldata.bin",
+          "bytes": 396,
+          "sha256": "ba5a1b5d9bf9b1b85ef2d1f69717e1f4424cc72e7316fc3edb0b604e449f9919",
+          "url": "https://huggingface.co/FluidInference/sensevoice-small-coreml/resolve/74bdbe74b2258f25b5400db72f6cbfbef7c74ded/SenseVoiceSmall_fp32.mlmodelc/coremldata.bin"
+        },
+        {
+          "path": "SenseVoiceSmall_fp32.mlmodelc/model.mil",
+          "bytes": 915059,
+          "sha256": "4569b5ac67d69a50b993c1d3918e6d569f2d22b3a129653cc4e6c8f0c270cc9e",
+          "url": "https://huggingface.co/FluidInference/sensevoice-small-coreml/resolve/74bdbe74b2258f25b5400db72f6cbfbef7c74ded/SenseVoiceSmall_fp32.mlmodelc/model.mil"
+        },
+        {
+          "path": "SenseVoiceSmall_fp32.mlmodelc/weights/weight.bin",
+          "bytes": 940100992,
+          "sha256": "62919f3a37419a1e4ede3763d6efcf2ae9ed320e6bd9fb4a37d2b15ef891b92d",
+          "url": "https://huggingface.co/FluidInference/sensevoice-small-coreml/resolve/74bdbe74b2258f25b5400db72f6cbfbef7c74ded/SenseVoiceSmall_fp32.mlmodelc/weights/weight.bin"
+        },
+        {
+          "path": "vocab.json",
+          "bytes": 352064,
+          "sha256": "a2594fc1474e78973149cba8cd1f603ebed8c39c7decb470631f66e70ce58e97",
+          "url": "https://huggingface.co/FluidInference/sensevoice-small-coreml/resolve/74bdbe74b2258f25b5400db72f6cbfbef7c74ded/vocab.json"
+        },
+        {
+          "path": "README.md",
+          "bytes": 5610,
+          "sha256": "516a8f6638e3a97499ab56d4e628ef9c7bf6a350f9ae21ea58c88aa8ee650335",
+          "url": "https://huggingface.co/FluidInference/sensevoice-small-coreml/resolve/74bdbe74b2258f25b5400db72f6cbfbef7c74ded/README.md"
+        },
+        {
+          "path": ".sensevoice-verified-revision",
+          "bytes": 40,
+          "sha256": "a270b4587f71dbecb1bbaf94559650b0a0b89269cf90ec6201162b1dc23f7518",
+          "generatedContent": "74bdbe74b2258f25b5400db72f6cbfbef7c74ded"
+        }
+      ]
+    },
+    {
+      "id": "qwen35-0.8b-q4km",
+      "role": "text",
+      "default": true,
+      "stagingPath": "LLMModels/qwen35-0.8b-q4km",
+      "source": "https://huggingface.co/Qwen/Qwen3.5-0.8B",
+      "licenseDocumentation": "docs/model-licenses.md",
+      "archive": {
+        "url": "https://models.sayboard.app/llm/qwen35-0.8b-q4km.zip",
+        "bytes": 562649057,
+        "sha256": "9aff312bb24b9fc756f52c23b5472c48b0e38f5e8596491c6cad6602d9c63dab"
+      },
+      "files": [
+        {
+          "path": "qwen3.5-0.8b-q4_k_m.gguf",
+          "bytes": 579615840,
+          "sha256": "fb044e93939a70469c905781334f5de1e6c8b608ced6cbc8c9249bd4127d9526"
+        }
+      ]
+    },
+    {
+      "id": "qwen35-2b-q5km",
+      "role": "text",
+      "default": false,
+      "stagingPath": "LLMModels/qwen35-2b-q5km",
+      "source": "https://huggingface.co/Qwen/Qwen3.5-2B",
+      "licenseDocumentation": "docs/model-licenses.md",
+      "archive": {
+        "url": "https://models.sayboard.app/llm/qwen35-2b-q5km.zip",
+        "bytes": 1540105674,
+        "sha256": "21e131ebb5ead1b986b5b0aabfa87a9555cad03f62cb2973da26856fd4ca0080"
+      },
+      "files": [
+        {
+          "path": "qwen3.5-2b-q5_k_m.gguf",
+          "bytes": 1568476256,
+          "sha256": "3f50d5f830873c22d33558f69eb2c34aa59858f37e7a58a982aae88bb38ebe88"
+        }
+      ]
+    }
+  ]
+}
