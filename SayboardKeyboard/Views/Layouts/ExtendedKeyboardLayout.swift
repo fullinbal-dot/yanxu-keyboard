@@ -145,7 +145,8 @@ extension ExtendedKeyboardLayout {
       let horizontalPadding = 4.kbScaled * 2
       let outerGaps = Self.symbolsRow3WideGap * 2
       let punctInternalGaps = KeyboardChromeMetrics.buttonSpacing * CGFloat(Self.punctRow.count - 1)
-      let availableForKeys = geo.size.width - horizontalPadding - outerGaps - punctInternalGaps
+      let clearKeySpace = self.chrome.trashWidth + KeyboardChromeMetrics.buttonSpacing
+      let availableForKeys = geo.size.width - horizontalPadding - clearKeySpace - outerGaps - punctInternalGaps
       let baseWidth = availableForKeys / Self.symbolsRow3TotalWeight
       self.symbolsRow3Content(
         wideKeyWidth: baseWidth * Self.symbolsRow3WideKeyWeight,
@@ -156,25 +157,28 @@ extension ExtendedKeyboardLayout {
   }
 
   private func symbolsRow3Content(wideKeyWidth: CGFloat, narrowKeyWidth: CGFloat) -> some View {
-    HStack(spacing: Self.symbolsRow3WideGap) {
-      KeyButton(
-        content: .symbol(self.symbolsPage.togglerLabel, fontSize: 18),
-        fixedWidth: wideKeyWidth,
-        pressEffect: false,
-      ) {
-        withTransaction(Transaction(animation: nil)) {
-          self.symbolsPage = self.symbolsPage.toggled
+    HStack(spacing: KeyboardChromeMetrics.buttonSpacing) {
+      ClearTextKey(proxy: self.proxy, fixedWidth: self.chrome.trashWidth)
+      HStack(spacing: Self.symbolsRow3WideGap) {
+        KeyButton(
+          content: .symbol(self.symbolsPage.togglerLabel, fontSize: 18),
+          fixedWidth: wideKeyWidth,
+          pressEffect: false,
+        ) {
+          withTransaction(Transaction(animation: nil)) {
+            self.symbolsPage = self.symbolsPage.toggled
+          }
         }
+        self.punctRowContent(narrowKeyWidth: narrowKeyWidth)
+        KeyButton(
+          content: .systemImage("delete.left"),
+          fixedWidth: wideKeyWidth,
+          fillOnPress: true,
+        ) {
+          self.proxy.deleteBackward()
+        }
+        .buttonRepeatBehavior(.enabled)
       }
-      self.punctRowContent(narrowKeyWidth: narrowKeyWidth)
-      KeyButton(
-        content: .systemImage("delete.left"),
-        fixedWidth: wideKeyWidth,
-        fillOnPress: true,
-      ) {
-        self.proxy.deleteBackward()
-      }
-      .buttonRepeatBehavior(.enabled)
     }
     .padding(.horizontal, 4.kbScaled)
   }

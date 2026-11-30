@@ -85,5 +85,29 @@
     "retrieved": "2026-11-26",
     "bytes": 1060,
     "scope": "MIT source-code section only; no license to excluded branding or adapters"
+  },
+  "Audio8-SDK-Apache-2.0.txt": {
+    "source": "https://huggingface.co/Edge0/Audio8-ASR-0.1B-iOS-ANE/resolve/4b9f5164d917221dd28af4b858cd4feb02ca3607/LICENSE",
+    "sha256": "b110fba1764a5a671751d3d92162b10e82fd3afd8b3835db14373a71cdb95fb4",
+    "retrieved": "2026-12-01",
+    "bytes": 9978,
+    "revision": "4b9f5164d917221dd28af4b858cd4feb02ca3607",
+    "scope": "Historical Apache-2.0 SDK source; the model and tokenizer are licensed separately"
+  },
+  "ONNXRuntime-LICENSE.txt": {
+    "source": "https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime/1.24.2/microsoft.ml.onnxruntime.1.24.2.nupkg",
+    "archive_member": "LICENSE",
+    "sha256": "c250d6278f0b47a6439fb7592b08b58a55eb9f535aa49a1db63211c3f982b674",
+    "retrieved": "2026-12-01",
+    "bytes": 1094,
+    "version": "1.24.2"
+  },
+  "ONNXRuntime-ThirdPartyNotices.txt": {
+    "source": "https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime/1.24.2/microsoft.ml.onnxruntime.1.24.2.nupkg",
+    "archive_member": "ThirdPartyNotices.txt",
+    "sha256": "fb0af774b4d7cffc5b9d046f2aaeade2f37df2f80abf8033c95dfffcc77a8866",
+    "retrieved": "2026-12-01",
+    "bytes": 331175,
+    "version": "1.24.2"
   }
 }

@@ -16,7 +16,7 @@ final class ModelDownloadService: ObservableObject {
   weak var modelLoader: (any ModelLoading)?
 
   var hasUsableModel: Bool {
-    self.isDownloaded(SharedSettings().selectedVariant)
+    SharedSettings().standaloneSpeechBackend == .audio8 || self.isDownloaded(SharedSettings().selectedVariant)
   }
 
   var activeModelFolderURL: URL? {

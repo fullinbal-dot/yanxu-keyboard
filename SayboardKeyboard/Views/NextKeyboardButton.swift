@@ -5,6 +5,7 @@ struct NextKeyboardButton: UIViewRepresentable {
 
   func makeUIView(context _: Context) -> UIButton {
     let button = UIButton(type: .system)
+    button.accessibilityLabel = String(localized: "Switch the Keyboard")
     button.addTarget(
       nil,
       action: #selector(UIInputViewController.handleInputModeList(from:with:)),

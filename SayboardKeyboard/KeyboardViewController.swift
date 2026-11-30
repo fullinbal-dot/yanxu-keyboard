@@ -74,6 +74,7 @@ final class KeyboardViewController: UIInputViewController {
 
   override func viewDidLoad() {
     super.viewDidLoad()
+    self.hasDictationKey = true
     self.keyboardState.bootstrapLayoutSettings()
     Self.activeInstance = self
     self.setupFullAccessStatusObserver()

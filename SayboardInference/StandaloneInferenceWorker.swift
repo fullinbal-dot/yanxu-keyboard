@@ -3,6 +3,7 @@ import Foundation
 @MainActor
 final class StandaloneInferenceWorker {
   private let speech = SenseVoiceTranscriptionService()
+  private let audio8 = Audio8TranscriptionService()
   private let textModel = LLMInferenceService()
   private var task: Task<Void, Never>?
   private var requestID: String?
@@ -32,6 +33,7 @@ final class StandaloneInferenceWorker {
         await finishing?.value
         guard let self, self.requestID == nil else { return }
         self.speech.unloadModel()
+        self.audio8.unloadModel()
         self.textModel.unloadModel()
       }
     }
@@ -44,21 +46,9 @@ final class StandaloneInferenceWorker {
     }
     // The ASR and text model intentionally never remain loaded together.
     self.textModel.unloadModel()
-    guard let speechDirectory = StandaloneModelPaths.speechModel else {
-      channel.update(requestID, phase: .failed, error: "speechModelMissing")
-      return
-    }
-    if self.speech.loadState != .loaded { await self.speech.loadModel(from: speechDirectory) }
-    guard !Task.isCancelled, channel.isCurrent(requestID) else {
-      self.speech.unloadModel()
-      return
-    }
-    guard self.speech.loadState == .loaded else {
-      channel.update(requestID, phase: .failed, error: "speechModelUnavailable")
-      return
-    }
-    let recognition = await self.speech.transcribe(audioSamples: samples)
+    let recognition = await self.recognize(samples: samples)
     self.speech.unloadModel()
+    await self.audio8.unloadModelAndWait()
     guard !Task.isCancelled, channel.isCurrent(requestID) else { return }
     let original: String
     switch recognition {
@@ -101,4 +91,23 @@ final class StandaloneInferenceWorker {
       error: output?.usedOriginal == true ? "cleanupFailedOriginalReturned" : nil)
     DiagnosticLog.write("standalone: local dictation completed")
   }
+
+  private func recognize(samples: [Float]) async -> TranscriptionResult {
+    switch SharedSettings().standaloneSpeechBackend {
+    case .audio8:
+      guard let directory = Bundle(for: InferenceAudioUnit.self).url(forResource: "ASRModels", withExtension: "bundle") else {
+        DiagnosticLog.write("audio8: bundled model missing")
+        return .failed("Audio8 model missing")
+      }
+      await self.audio8.loadModel(from: directory)
+      guard !Task.isCancelled else { return .failed("cancelled") }
+      return await self.audio8.transcribe(audioSamples: samples)
+    case .senseVoice:
+      guard let directory = StandaloneModelPaths.speechModel else { return .failed("SenseVoice model missing") }
+      await self.speech.loadModel(from: directory)
+      guard !Task.isCancelled else { return .failed("cancelled") }
+      return await self.speech.transcribe(audioSamples: samples)
+    }
+  }
+
 }

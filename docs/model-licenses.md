@@ -4,6 +4,14 @@ The source-code GPL license does not cover pretrained weights. This repository p
 
 源码许可与模型许可分开。请保留模型名称、作者与来源信息；准备模型只在开发者的Mac上显式进行，App不恢复联网模型推荐/下载界面。
 
+## Audio8-ASR-0.1B
+
+- Audio8 model bundle and tokenizer: Edge0, [iOS model assets at revision `6a3f52c400cd436e1bd32c0514758345ddf14bfa`](https://huggingface.co/Edge0/Audio8-ASR-0.1B-iOS-ANE/tree/6a3f52c400cd436e1bd32c0514758345ddf14bfa/dist/ASRModels.bundle).
+- Model terms: [upstream license at that revision](https://huggingface.co/Edge0/Audio8-ASR-0.1B-iOS-ANE/resolve/6a3f52c400cd436e1bd32c0514758345ddf14bfa/LICENSE), [Creative Commons Attribution-NonCommercial 4.0 International](https://creativecommons.org/licenses/by-nc/4.0/). The model and tokenizer are subject to attribution and noncommercial terms. The source release contains neither.
+- The Audio8 SDK runtime source in `Packages/Audio8SpeechKit` comes from [historical revision `4b9f5164d917221dd28af4b858cd4feb02ca3607`](https://huggingface.co/Edge0/Audio8-ASR-0.1B-iOS-ANE/tree/4b9f5164d917221dd28af4b858cd4feb02ca3607/SpeechKit). Its [Apache-2.0 source license](../licenses/Audio8-SDK-Apache-2.0.txt) is separate from the model and tokenizer license.
+
+开发者在 Mac 上显式准备 Audio8 模型。构建时 Xcode 将本地的 `Models/ASRModels.bundle` 放入推理扩展。请保留 Audio8 名称、作者及来源信息，并遵守模型的署名和非商业性使用条款。具体命令见[模型准备](zh-CN/models.md#1-构建前准备-audio8)。
+
 ## SenseVoiceSmall CoreML FP32
 
 - Base model: [FunAudioLLM/SenseVoiceSmall](https://huggingface.co/FunAudioLLM/SenseVoiceSmall), by the FunASR / Alibaba Group authors.

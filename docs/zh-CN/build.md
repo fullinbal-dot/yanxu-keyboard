@@ -2,11 +2,11 @@
 
 [中文首页](../../README.md) · [English](../en/build.md) · [模型准备](models.md)
 
-本教程用于自行编译的开发者预览版。主 App、键盘和本机推理扩展是三个目标，必须一并构建安装。首次准备需要下载开发工具、依赖和模型；模型导入后，当前听写流程在设备本机执行。
+本教程用于自行编译的开发者预览版。主 App、键盘和本机推理扩展是三个目标，必须一并构建安装。首次准备需要开发工具、运行库和模型。Audio8 模型在构建前准备，随本机推理扩展安装。SenseVoice 和 Qwen 可以在安装后导入。听写在设备本机执行。
 
 ## 1. 准备环境
 
-- 一台可运行 Xcode 的 Mac。自用版本已使用 Xcode 27.2 构建；工程的最低部署设置为 iOS 17.0，实际设备验证为 iOS / iPadOS 27.2.1。
+- 一台可运行 Xcode 的 Mac。自用版本已使用 Xcode 27.2 构建；工程的最低部署设置为 iOS / iPadOS 18.0，来源版本的实机验证使用 iOS / iPadOS 27.2.1。
 - 自己的 Apple 账号。可以先使用免费的 Personal Team；开发签名存在有效期，需要续签。
 - 已解锁的真实 iPhone 或 iPad、数据线，以及足够的模型存储空间。模拟器构建不能代替键盘麦克风和 AU 真机试用。
 - Xcode Command Line Tools 与 XcodeGen。Homebrew 使用者可安装 `xcodegen`；Xcode 本体通过 Apple 提供的渠道安装并首次打开，完成需要的组件安装。
@@ -29,13 +29,16 @@ git clone https://github.com/fullinbal-dot/yanxu-keyboard.git
 cd yanxu-keyboard
 ```
 
-llama.cpp 的本地框架需要单独准备：
+准备 llama.cpp 和 Audio8 使用的微软 ONNX Runtime 1.24.2。第二条命令获取固定版本的官方 NuGet 归档。有本地归档时可用 `--from /path/to/microsoft.ml.onnxruntime.1.24.2.nupkg`。
 
 ```sh
 ./scripts/bootstrap-llama.sh
+python3 scripts/bootstrap-audio8-runtime.py
 ```
 
-这个命令由 Mac 下载开发依赖，不会在手机中新增模型下载功能。其他 Swift 依赖由工程中的固定版本声明解析。保留 `DependencyResolution.json` 作为版本记录，不随意升级包来绕过已有错误。
+在生成工程前，按[模型说明](models.md)准备 `Models/ASRModels.bundle`。可从已有的合规模型包复制，也可在 Mac 上显式下载官方固定版本。
+
+其他 Swift 依赖由工程中的固定版本声明解析，版本记录见 `DependencyResolution.json`。
 
 ## 3. 填写自己的配置
 
@@ -78,9 +81,9 @@ open Sayboard.xcodeproj
 
 这是本项目当前的 AU 宿主访问方式，不代表商店审核结论或未来系统兼容性保证。失败时先检查实际签名和目标配置，不先假定免费账号一定不支持，也不要反复重启或重装作为通用修复。
 
-## 5. 导入模型
+## 5. 选择识别引擎与整理
 
-安装后解锁设备并打开主 App 一次，让容器初始化，然后按[模型说明](models.md)在 Mac 准备并导入已固定版本的 SenseVoice 与 Qwen0.8B。已有模型可以用 `python3 scripts/prepare-models.py --from /path/to/ModelStaging` 准备；没有本地文件时，可以选择显式执行 `python3 scripts/prepare-models.py --download`。导入使用 `scripts/import-models.py`，设备、应用标识与共享组必须使用你自己的值，完整命令见模型说明。导入后重新打开主 App，选择SenseVoice FP32与Qwen0.8B。设置界面识别模型与 AU 读取模型的路径都需要正确准备；只复制到一个任意目录不能证明模型可用。
+Audio8 默认用于识别，模型随推理扩展安装。若需要 SenseVoice 备用识别或 Qwen 文字整理，先在已解锁的设备上打开主 App 一次，再按[模型说明](models.md)准备并导入所需权重。导入完成后，打开主 App 的“本地模型”，在“语音识别”中切换引擎。需要文字整理时，选用 Qwen3.5 0.8B 并开启“语音自动整理”。识别引擎与整理开关可分别设置。
 
 不要先卸载应用来解决续签问题；卸载可能同时移除模型、设置和历史。
 
@@ -89,11 +92,13 @@ open Sayboard.xcodeproj
 1. 在设备“设置 → 通用 → 键盘 → 键盘 → 添加新键盘”中添加“言序/Logos”。
 2. 打开该键盘的“允许完全访问”。它用于当前共享容器和扩展通信；这个系统权限本身不等于已经上传数据。
 3. 打开言序主 App 的初始设置，点麦克风项触发系统请求并允许。若先前拒绝，按系统设置中该 App 的权限入口重新允许。
-4. 在普通可编辑输入框中，通过系统地球键切换到言序。
-5. 按住中间圆钮说一句专门用于测试的短句，松手，等待识别、整理和最终填入。
+4. 在普通可编辑输入框中，通过当前键盘的地球键切换到言序。使用言序时，iPhone 继续用系统地球键切换，iPad 可点按言序底行的地球键切换，也可长按它打开系统键盘列表。
+5. 按住中间圆钮说一句测试短句，松手等待文字填入。如果开启了自动整理，识别后会先整理文字。
 6. 松手后观察麦克风指示是否关闭；在主 App 历史页确认只有文字，没有录音播放器。
 
-键盘内没有独立设置齿轮和重复地球键；系统地球用于切换输入法。垃圾桶用于清空，右侧退格可点按删除一个字符或长按连删。主 App 保存设置和历史，相关设置从主 App进入。
+普通和符号布局都把清空键放在倒数第二行左侧。右侧退格可点按删除一个字符或长按连删。设置和历史在主 App 中。
+
+言序通过 `hasDictationKey` 声明自带语音输入。一些设备仍会在键盘外侧显示系统地球和听写按钮，由系统决定。 [Apple 虚拟键盘设计指南](https://developer.apple.com/design/human-interface-guidelines/virtual-keyboards) · [配置自定义键盘](https://developer.apple.com/documentation/uikit/configuring-a-custom-keyboard-interface)
 
 主 App、键盘和推理扩展都运行在当前手机/iPad上；主 App不是云端服务，Mac也不是听写推理服务器。
 
@@ -107,8 +112,8 @@ open Sayboard.xcodeproj
 
 ## 8. 免费签名续签
 
-免费 Personal Team 的开发安装需定期续签。有效期以 Xcode 实际签发的描述文件为准；自用验证中的描述文件约七天到期，不能把维护者某次到期日期当成你的固定日期。
+免费 Personal Team 的设备描述文件从签发日起 7 天到期。具体时间以 Xcode 签发的描述文件为准。
 
-在原标识、原 App Group 下，用自己的同一团队重新构建并覆盖安装三个目标。保留应用、模型和历史，避免先卸载。续签依赖 Mac/Xcode 和账号正常可用，本项目不提供代签或脱离电脑的自动续签服务。
+用同一开发团队、应用标识和 App Group 重新构建并覆盖安装三个目标，可继续使用现有模型、设置与历史。初次与 Xcode 配对后，Mac 与设备连接到同一启用 IPv6 的 Wi‑Fi 网络，并且 Xcode 能连接设备时，即可无线更新。项目的续签需要 Mac、Xcode 和有效账号，没有代签或自动续签服务。
 
-参考：[Apple 免费账号及有效期说明](https://developer.apple.com/help/account/basics/about-your-developer-account/)、[启用开发者模式](https://developer.apple.com/documentation/xcode/enabling-developer-mode-on-a-device)。
+[Apple 免费账号及有效期说明](https://developer.apple.com/help/account/basics/about-your-developer-account/) · [Xcode 无线连接说明](https://developer.apple.com/documentation/xcode/managing-your-simulated-and-physical-devices-in-device-hub) · [启用开发者模式](https://developer.apple.com/documentation/xcode/enabling-developer-mode-on-a-device)

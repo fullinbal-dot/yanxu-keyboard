@@ -15,7 +15,7 @@ The concrete Logos changes are described in [docs/upstream-changes.md](docs/upst
 
 ## Dependencies retained by the build
 
-Versions and commits are recorded in [DependencyResolution.json](DependencyResolution.json) and `project.yml`. A dependency retained from Altboard does not mean every one of its engines/models has been validated by Logos.
+See [DependencyResolution.json](DependencyResolution.json), `project.yml` and the table below for pinned dependency versions. For tested engines, see the [validation record](docs/validation.md).
 
 | Dependency | Version / source | Included notice |
 | --- | --- | --- |
@@ -24,16 +24,18 @@ Versions and commits are recorded in [DependencyResolution.json](DependencyResol
 | FluidAudio | 0.15.5 | [Apache-2.0](licenses/FluidAudio-LICENSE.txt), [fastcluster BSD-style notice](licenses/FluidAudio-fastcluster-LICENSE.txt), [VBx Apache-2.0 notice](licenses/FluidAudio-vbx-LICENSE.txt) |
 | ZIPFoundation | 0.9.20 | [MIT](licenses/ZIPFoundation-LICENSE.txt) |
 | swift-argument-parser | 1.8.2, resolved dependency | [Apache-2.0](licenses/swift-argument-parser-LICENSE.txt) |
+| Audio8 SpeechKit | [Edge0 historical revision `4b9f5164d917221dd28af4b858cd4feb02ca3607`](https://huggingface.co/Edge0/Audio8-ASR-0.1B-iOS-ANE/tree/4b9f5164d917221dd28af4b858cd4feb02ca3607/SpeechKit) | [Apache-2.0](licenses/Audio8-SDK-Apache-2.0.txt) applies to the pinned SDK source in `Packages/Audio8SpeechKit`. See [source and manifest changes](Packages/Audio8SpeechKit/UPSTREAM.md). The model and tokenizer have separate terms. |
+| Microsoft ONNX Runtime | [Microsoft.ML.OnnxRuntime 1.24.2](https://www.nuget.org/packages/Microsoft.ML.OnnxRuntime/1.24.2) | [MIT](licenses/ONNXRuntime-LICENSE.txt) and [third-party notices](licenses/ONNXRuntime-ThirdPartyNotices.txt). The developer prepares the official iOS runtime locally from the pinned NuGet archive. Yanxu’s [C/Swift compatibility adapter](Packages/onnxruntime-swift-package-manager/README.md) follows this repository’s GPL-3.0-or-later license. |
 | llama.cpp / ggml | b10333 XCFramework source release | [MIT](licenses/llama.cpp-LICENSE.txt). The framework is fetched separately, not vendored in this repository. |
 | Moonshine Swift package | 0.0.49 | The pinned wrapper checkout has no stand-alone LICENSE file. The publisher's current core license is retained as [Moonshine-LICENSE.txt](licenses/Moonshine-LICENSE.txt) for source/model context. It is not a release-specific audit of the 0.0.49 XCFramework or its embedded third-party code. The binary is obtained from its original release, not rehosted here. |
 
-The Moonshine core publisher currently distinguishes MIT source and most current speech models from certain legacy non-English models and other separately licensed data. Logos' verified path uses SenseVoice and Qwen; it does not include Moonshine model weights. Do not assume the wrapper package or the app's GPL covers every downloadable model or binary constituent.
+The Moonshine core publisher currently distinguishes MIT source and most current speech models from certain legacy non-English models and other separately licensed data. Logos uses Audio8 or SenseVoice for speech recognition and Qwen for cleanup. The project does not include Moonshine model weights. Do not assume the wrapper package or the app's GPL covers every downloadable model or binary constituent.
 
 The notices above cover the inspected dependency license files and accompanying notices. A distributor of an executable must also preserve the notices supplied with the exact framework artifacts it redistributes; this source release does not claim an exhaustive binary-component audit.
 
 ## Model weights
 
-Weights are **not** licensed by this repository's GPL grant and are **not** included in Git or releases. See [model licensing and provenance](docs/model-licenses.md) for separate SenseVoice and Qwen terms, snapshot sources and the distinction between source-code and model licenses.
+Weights are **not** licensed by this repository's GPL grant and are **not** included in Git or releases. See [model licensing and provenance](docs/model-licenses.md) for the separate Audio8, SenseVoice and Qwen terms and snapshot sources. Developers prepare the Audio8 model and tokenizer under CC BY-NC 4.0 before building.
 
 ## Snapshot provenance
 

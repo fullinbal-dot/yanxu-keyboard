@@ -55,5 +55,25 @@
       }
     }
   ],
-  "version": 2
+  "version": 2,
+  "localDependencies": [
+    {
+      "identity": "audio8speechkit",
+      "path": "Packages/Audio8SpeechKit",
+      "source": "https://huggingface.co/Edge0/Audio8-ASR-0.1B-iOS-ANE",
+      "revision": "4b9f5164d917221dd28af4b858cd4feb02ca3607",
+      "license": "Apache-2.0",
+      "scope": "Runtime source only; Package.swift modified locally"
+    },
+    {
+      "identity": "onnxruntime-swift-package-manager",
+      "path": "Packages/onnxruntime-swift-package-manager",
+      "adapterLicense": "GPL-3.0-or-later",
+      "binarySource": "https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime/1.24.2/microsoft.ml.onnxruntime.1.24.2.nupkg",
+      "version": "1.24.2",
+      "archiveSHA256": "782564d3d68e87269ea1812cc94710ad06fe014faf093f01a6f89d0bd58719d3",
+      "binaryLicense": "MIT with bundled third-party notices",
+      "binariesIncluded": false
+    }
+  ]
 }

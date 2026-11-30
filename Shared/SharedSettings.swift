@@ -200,7 +200,8 @@ struct SharedSettings {
   }
 
   var hasUsableModel: Bool {
-    get { self.defaults.bool(forKey: SharedKey.hasUsableModel) }
+    // Audio8 assets are embedded in the inference extension by the build.
+    get { self.standaloneSpeechBackend == .audio8 || self.defaults.bool(forKey: SharedKey.hasUsableModel) }
     nonmutating set { defaults.set(newValue, forKey: SharedKey.hasUsableModel) }
   }
 

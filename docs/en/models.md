@@ -2,22 +2,36 @@
 
 [简体中文](../zh-CN/models.md) · [Home](../../README.en.md)
 
-These are explicit developer commands on your Mac. The iOS app does not download models, and this repository does not include model weights. After import, dictation and text cleanup run on the device.
+Prepare the models on your Mac. Dictation and text cleanup run on the device. The iOS app does not download models, and this source repository contains no weights.
 
-The default set contains:
+## 1. Prepare Audio8 before building
+
+Audio8 0.1B (CPU) is the default speech engine. Review the [CC BY-NC 4.0 terms and provenance](../model-licenses.md#audio8-asr-01b), then run one of these commands from the repository root.
+
+```sh
+python3 scripts/prepare-audio8.py --from /path/to/ASRModels.bundle
+```
+
+```sh
+python3 scripts/prepare-audio8.py --download
+```
+
+The first command uses an existing bundle. The second explicitly downloads the pinned upstream model on your Mac. Both verify the files against the [model manifest](../../models/audio8-manifest.json) and prepare the Git-ignored `Models/ASRModels.bundle` directory, which takes about 437 MB. Xcode embeds the model and tokenizer in the local inference extension when you follow the [build guide](build.md).
+
+## 2. Prepare SenseVoice and Qwen on your Mac
+
+Prepare SenseVoice for fallback recognition, Qwen for automatic text cleanup, or both. No additional Python packages are required.
 
 | Model | Purpose | Prepared file size |
 | --- | --- | --- |
 | SenseVoiceSmall FP32 CoreML | Speech recognition, focused on Mandarin with some English, using the CPU route | 944,427,489 bytes, including provenance and a revision receipt |
 | Qwen3.5 0.8B Q4_K_M GGUF | Automatic transcript cleanup | 579,615,840 bytes |
 
-The prepared set is about 1.52GB. The current implementation keeps one copy for the main app's model UI and one for the independent inference extension, so allow about 3.05GB for model files on the device, plus system compilation caches and inference memory. Qwen 2B is optional and has not passed inference validation in this project; it is not the default.
+If you import both models, allow about 1.52 GB for prepared files on the Mac and 3.05 GB on the device for the copies used by the main app and inference extension. Also allow space for the Audio8 model, system compilation caches and inference memory.
 
 [`models/manifest.json`](../../models/manifest.json) records exact files, sources, revisions and SHA256 hashes. Code and model weights have separate licenses; see [model licenses](../model-licenses.md) before obtaining or redistributing them.
 
-## 1. Prepare on your Mac
-
-Run these commands from the repository root using Python 3. No additional Python package is required.
+Run these commands from the repository root using Python 3.
 
 If you already have the declared `ModelStaging` files, copy them offline:
 
@@ -33,7 +47,7 @@ To explicitly download the files instead:
 python3 scripts/prepare-models.py --download
 ```
 
-Only `--download` requests model downloads. SenseVoice uses a pinned Hugging Face revision. Qwen uses the recorded upstream GGUF distribution archive and verifies its hash; this is not the model author's original Transformers format. An unavailable source or changed file produces an error rather than silently selecting another version. Obtain files according to your network access and applicable model terms.
+These commands prepare both models by default. To prepare just one, add `--models sensevoice-small-fp32` or `--models qwen35-0.8b-q4km`, then pass the same option to the import command. Only `--download` requests model downloads. SenseVoice uses a pinned Hugging Face revision. Qwen uses the recorded upstream GGUF distribution archive and verifies its hash; this is not the model author's original Transformers format. An unavailable source or changed file produces an error rather than silently selecting another version. Obtain files according to your network access and applicable model terms.
 
 Output goes to the local, Git-ignored `.models/` directory. To verify existing prepared files without copying or downloading:
 
@@ -43,7 +57,7 @@ python3 scripts/prepare-models.py --verify-only
 
 Successful preparation proves that the files match the manifest. It does not prove successful inference on your device.
 
-## 2. Install and open the main app once
+## 3. Import SenseVoice and Qwen after installation
 
 Install all three targets using the [build guide](build.md). Keep the paired device unlocked and open Yanxu once to create its private and shared standard directories. Use the main app Bundle ID and App Group from your own local configuration, rather than someone else's identifiers.
 
@@ -83,9 +97,9 @@ The script writes these model locations. It does not read history or audio, or c
 
 The private copies support the existing main-app model UI; the shared copies serve AU inference. Both are currently needed. Do not replace the shared standard Library path with a similarly named folder at the App Group root.
 
-After each transfer, the script lists that model directory and verifies readable files and sizes, without copying the weights back to your Mac. Reopen the main app, select SenseVoice FP32 and Qwen 0.8B, enable automatic cleanup, then test dictation from the keyboard.
+After each transfer, the script lists that model directory and verifies readable files and sizes, without copying the weights back to your Mac. Reopen the main app and select the speech engine you want. For automatic text cleanup, select Qwen3.5 0.8B and enable the cleanup setting. Turn it off for transcription only. Switching speech engines keeps the cleanup setting as it is.
 
-## 3. Optional 2B comparison
+## 4. Optional 2B comparison
 
 Only prepare and import this additional model if you want to investigate it:
 
@@ -100,7 +114,7 @@ Use `--from` instead of downloading when you already have the files. Preparation
 
 ## Troubleshooting
 
-- Hash failure: check the exact model, revision and directory layout. An FP16 or INT8 encoder is not a substitute for the declared FP32 file.
+- If the build cannot find Audio8, complete step 1 and check `Models/ASRModels.bundle`. For a SenseVoice verification failure, check the exact FP32 model, revision and directory layout in its manifest.
 - Missing or inaccessible container: check installation of all three targets and a consistent App Group, then open the main app once on the unlocked device.
 - The app lists models but keyboard inference fails: check the shared standard Library copy and AU host capabilities before downloading again.
 - Slow first output: distinguish first-load time from later inputs. The few tested short utterances are not average-speed or stability guarantees.

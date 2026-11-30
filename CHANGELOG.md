@@ -1,5 +1,23 @@
 # 变更记录 / Changelog
 
+## v0.2.0-alpha.1 — 开发者预览 / Developer preview
+
+应用版本 0.2.0（build 2），采用内部 build46 的识别路线与键盘布局，提供源码。
+
+- Audio8 0.1B（CPU）为默认识别引擎，主 App 可手动切换到 SenseVoiceSmall FP32（CPU）。开发者在 Mac 上准备 Audio8 模型和 ONNX Runtime，模型按其独立的 CC BY-NC 4.0 条款使用。
+- 自动整理可独立开关。非空整理结果直接输入，技术失败可回退已有转写。
+- iPad 键盘内增加地球键，iPhone 使用系统地球键。两种布局的清空键在倒数第二行左侧，右侧退格支持长按连删。
+- 公开 Release 构建保持 DEBUG 诊断日志关闭。公开配置和来源实机记录见[验证记录](docs/validation.md)。
+
+### English
+
+Source preview for app version 0.2.0 (build 2), adopting the speech path and keyboard layout from internal build 46.
+
+- Audio8 0.1B (CPU) is the default speech engine. The main app allows manual switching to SenseVoiceSmall FP32 (CPU). Developers prepare the Audio8 model and ONNX Runtime on a Mac. The model has its own CC BY-NC 4.0 terms.
+- Automatic cleanup has its own switch. Nonempty cleanup results are inserted, and a technical failure can fall back to the available transcript.
+- iPad gets a globe key inside the keyboard. iPhone uses the system globe. In both layouts the clear key moves to the left of the second-to-last row, and backspace supports hold-to-repeat.
+- Public Release builds keep the DEBUG diagnostic log disabled. See [validation](docs/validation.md) for public configuration checks and earlier device evidence.
+
 ## v0.1.0-alpha.1 — Developer preview / 开发者预览 — 2026-11-26
 
 首个源码开发者预览，来源为自用内部build41。应用版本为0.1.0/build1；内部编号不作为公开语义版本。没有安装包或商店发行。

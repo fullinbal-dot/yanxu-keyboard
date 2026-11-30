@@ -3,7 +3,7 @@ options:
   bundleIdPrefix: com.example.logos
   developmentLanguage: en
   deploymentTarget:
-    iOS: "17.0"
+    iOS: "18.0"
   xcodeVersion: "27.2"
   generateEmptyDirectories: true
   groupSortPosition: top
@@ -31,7 +31,7 @@ settings:
     SWIFT_EMIT_LOC_STRINGS: "YES"
     SWIFT_TREAT_WARNINGS_AS_ERRORS: true
     GCC_TREAT_WARNINGS_AS_ERRORS: true
-    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "18.0"
     # Personal signing values are supplied only by Config/Local.xcconfig.
     CODE_SIGN_STYLE: Automatic
     DEAD_CODE_STRIPPING: true
@@ -43,6 +43,8 @@ settings:
 # written against, so an older commit stops building -- e137cc2 declared FluidAudio 0.7.9 and
 # picked up 0.15.5, whose AsrManager API is different. Upgrades stay a deliberate edit here.
 packages:
+  Audio8SpeechKit:
+    path: Packages/Audio8SpeechKit
   WhisperKit:
     url: https://github.com/argmaxinc/argmax-oss-swift.git
     exactVersion: "1.1.0"
@@ -125,6 +127,9 @@ targets:
     platform: iOS
     sources:
       - path: SayboardInference
+      - path: Models/ASRModels.bundle
+        type: folder
+        buildPhase: resources
       - path: Shared
       - path: Sayboard/Services/SenseVoiceTranscriptionService.swift
       - path: Sayboard/Services/SenseVoiceArtifacts.swift
@@ -141,6 +146,8 @@ targets:
         SWIFT_OBJC_BRIDGING_HEADER: Sayboard/Sayboard-Bridging-Header.h
         SKIP_INSTALL: true
     dependencies:
+      - package: Audio8SpeechKit
+        product: SpeechKit
       - package: FluidAudio
       - package: LlamaCpp
         product: llama

@@ -33,6 +33,8 @@ struct StandardKeyboardLayout: View {
 extension StandardKeyboardLayout {
   private var sideButtons: some View {
     HStack(alignment: .bottom, spacing: KeyboardChromeMetrics.buttonSpacing) {
+      ClearTextKey(proxy: self.proxy, fixedWidth: self.chrome.trashWidth)
+
       if self.keyboardState.selectedVariantSupportsTranslation {
         TranslateToggleButton(fixedWidth: self.chrome.sideButtonWidth, keyboardState: self.keyboardState)
           .transition(.opacity.combined(with: .scale))

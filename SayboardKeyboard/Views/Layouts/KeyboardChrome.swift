@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 struct KeyboardChromeMetrics {
 
@@ -8,7 +9,7 @@ struct KeyboardChromeMetrics {
     let side: CGFloat = (compact ? 43 : 45).kbScaled
     let wide: CGFloat = 92.kbScaled
     self.sideButtonWidth = side
-    self.trashWidth = wide
+    self.trashWidth = side
     self.returnWidth = wide
   }
 
@@ -42,13 +43,8 @@ struct KeyboardBottomRow: View {
 
   var body: some View {
     HStack(spacing: KeyboardChromeMetrics.buttonSpacing) {
-      KeyButton(
-        content: .systemImage("trash"),
-        fixedWidth: self.metrics.trashWidth,
-        fillOnPress: true,
-        firesHaptic: false,
-      ) {
-        self.proxy.deleteAll()
+      if UIDevice.current.userInterfaceIdiom == .pad {
+        GlobeKey(fixedWidth: self.metrics.sideButtonWidth)
       }
 
       SpaceBarKey(
@@ -63,6 +59,23 @@ struct KeyboardBottomRow: View {
     }
     .padding(.horizontal, 4.kbScaled)
     .padding(.bottom, 4.kbScaled)
+  }
+}
+
+struct ClearTextKey: View {
+
+  let proxy: KeyboardProxy
+  let fixedWidth: CGFloat
+
+  var body: some View {
+    KeyButton(
+      content: .systemImage("trash"),
+      fixedWidth: self.fixedWidth,
+      fillOnPress: true,
+      firesHaptic: false,
+    ) {
+      self.proxy.deleteAll()
+    }
   }
 }
 

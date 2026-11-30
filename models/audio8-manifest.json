@@ -1,0 +1,108 @@
+{
+  "repository": "Edge0/Audio8-ASR-0.1B-iOS-ANE",
+  "revision": "6a3f52c400cd436e1bd32c0514758345ddf14bfa",
+  "license": "CC-BY-NC-4.0",
+  "sourcePrefix": "dist/ASRModels.bundle",
+  "files": [
+    {
+      "path": "asr_manifest.json",
+      "size": 1476,
+      "sha256": "bae102bbab352f3a550c02bfa7bb1356c23e31a5b20af1f94989f202489edcac"
+    },
+    {
+      "path": "hann_window.bin",
+      "size": 1600,
+      "sha256": "2b66ad855bb20e73e657a4df6d8f4a4c840a18431c35cf323f29143f04796c7e"
+    },
+    {
+      "path": "lm_decode.onnx",
+      "size": 163575,
+      "sha256": "ce33ce3f1e0e0992b71de0c567fd572a1be5f2c384749150114607938b813f1d"
+    },
+    {
+      "path": "lm_prefill.onnx",
+      "size": 162606,
+      "sha256": "79d2ff37c7dbbf8a466f4058aededa0452b899f85a7ce5840a95579d5b1005ab"
+    },
+    {
+      "path": "lm_shared_int4.data",
+      "size": 55464704,
+      "sha256": "f7ffe71cc716a7b2db49fd9a39cca9b714b5d30680d93760003c0b63109bf8e8"
+    },
+    {
+      "path": "manifest.json",
+      "size": 2770,
+      "sha256": "d2b3a641b2b2b35fb060d3c80b48be5f03d77c4ea6293dbd673b702bcce3e894"
+    },
+    {
+      "path": "mask_gen.onnx",
+      "size": 166605,
+      "sha256": "bae8051fa484580e5e5828a851ebed6f45877a0348b1ef225667eb9e99e26bd4"
+    },
+    {
+      "path": "mel_filters.bin",
+      "size": 102912,
+      "sha256": "a3bdc67fe03fb9464ae3dd00533bb422f7530fa6eaf5bdda4faf72c156aad17b"
+    },
+    {
+      "path": "projector_lin_b.bin",
+      "size": 2048,
+      "sha256": "d954ed1c7800f115ebcfcb21930f7db8c46ac4dea2bd935be4f55ba58478c9ec"
+    },
+    {
+      "path": "projector_lin_w.bin",
+      "size": 2097152,
+      "sha256": "c94c5e7aac7ee5ef891fcfc8acae04f2fbbba9cd77cad2fd877d3611e453f16a"
+    },
+    {
+      "path": "projector_norm_b.bin",
+      "size": 4096,
+      "sha256": "a1cf72db77e96997f775303a9a284d73b379f815a2ea02942dd1bf6603f3fa3a"
+    },
+    {
+      "path": "projector_norm_w.bin",
+      "size": 4096,
+      "sha256": "41580bc0d9f389f58b0fed9e287851ef97f7c089f2670655ac756482dfaa5932"
+    },
+    {
+      "path": "token_embedding_fp16.bin",
+      "size": 155582464,
+      "sha256": "15aef975b5283283de86ed009750ac73e0314b918c7aed4ed455bb24e7f6bbcb"
+    },
+    {
+      "path": "tower.mlmodelc/analytics/coremldata.bin",
+      "size": 243,
+      "sha256": "a6b986d3cad99739964a83157016239050e93490db6675ce3fa3b5b1f70d438b"
+    },
+    {
+      "path": "tower.mlmodelc/coremldata.bin",
+      "size": 418,
+      "sha256": "85b64cc1cba68b025f7019d4a455486f1f9b3178db8f6ff8c632cc19d4a37c32"
+    },
+    {
+      "path": "tower.mlmodelc/metadata.json",
+      "size": 7715,
+      "sha256": "16f44c3e29ab9893c2b815f5d25919bc3655e37140c0fe21c8aa1cb0cf22fde5"
+    },
+    {
+      "path": "tower.mlmodelc/model.mil",
+      "size": 795275,
+      "sha256": "7dd69979491c7d7f4f10cd26d9a8a7536ded6f1910f6194539e54be509beadd5"
+    },
+    {
+      "path": "tower.mlmodelc/weights/weight.bin",
+      "size": 220599488,
+      "sha256": "b91f5ad24d1513b30c33e36e4e2c093f4efdb31c8c202a5378189fc7dfc442da"
+    },
+    {
+      "path": "vocab_bytes.bin",
+      "size": 976078,
+      "sha256": "047830a7230b3609a4afce91f1e10cd0c488f7e908ca381e4435c743c10850c5"
+    },
+    {
+      "path": "vocab_offsets.bin",
+      "size": 606612,
+      "sha256": "af2cc5f3e54f2eaa69d21636bb696cc99c55d10aeaf31280f3b5a1c622475a52"
+    }
+  ]
+}

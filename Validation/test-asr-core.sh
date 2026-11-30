@@ -19,6 +19,8 @@ let package = Package(name: "SenseVoiceCoreValidation", platforms: [.macOS(.v14)
   targets: [.testTarget(name: "SenseVoiceCoreTests")])
 ''')
 paths = [
+    'SayboardInference/Audio8AudioChunks.swift',
+    'SayboardTests/Audio8AudioChunksTests.swift',
     'Shared/ModelVariant.swift',
     'Shared/SpeechModelRecommendation.swift',
     'Shared/SpeechLanguages.swift',

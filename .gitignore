@@ -70,3 +70,7 @@ __pycache__/
 *.p12
 *.p8
 *.xcarchive/
+
+# Developer-prepared Audio8 assets and Microsoft runtime binaries
+/Models/ASRModels.bundle/
+Packages/onnxruntime-swift-package-manager/Vendor/

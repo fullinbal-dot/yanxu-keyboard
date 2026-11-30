@@ -9,12 +9,12 @@ This page describes the current developer preview's dictation path and data boun
 ```text
 Local WebKit page in the keyboard (capture while held)
   → AU inference extension on the same device
-  → SenseVoice transcription → Qwen text cleanup
+  → Audio8 or SenseVoice transcription → Qwen text cleanup (when enabled)
   → Keyboard inserts into the current field
   → Optional local text history according to your settings
 ```
 
-The main app, keyboard and AU extension are separate processes on the same iPhone/iPad. The main app provides settings, model status and history. The Mac builds, signs and imports models; it is not the daily dictation server.
+The main app, keyboard and AU extension are separate processes on the same iPhone/iPad. The main app provides settings, model status and history. The Mac prepares and imports models, and builds and signs the app. Dictation runs on the device.
 
 Releasing, cancelling or leaving the keyboard releases capture resources. Recognition and cleanup process samples already captured. Waiting for the result does not require continued recording, a floating window or a 15-minute idle microphone session.
 
@@ -38,7 +38,7 @@ Xcode, Apple accounts and device signing may communicate with Apple. Initial dep
 | New recording samples | Processed in memory between local processes; no recording file is created for retained history |
 | Final inserted text | Written to local shared history by default, with a one-week retention policy |
 | Technical records | DEBUG builds record local states, stages, character counts, timing and errors; Release does not write this DEBUG log |
-| Model weights | Prepared on the Mac and stored on the device; the shared model directory is excluded from backups |
+| Model weights | Prepared on the Mac and stored on the device. Audio8 installs with the inference extension. Imported models use local containers, and the shared model directory is excluded from backups. |
 
 One week is the app's retention policy. Expired records are removed when app operations apply that policy; this is not a promise that the system schedules deletion at precisely hour 168. You can change retention settings or delete text records in the main app. New history has no audio player.
 
